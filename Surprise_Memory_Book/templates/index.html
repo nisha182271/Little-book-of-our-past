@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For YOU Chuhiya 🐭💗</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+
+<header>
+    <div class="eyebrow">♡ A LITTLE BOOK OF MEMORIES ♡</div>
+    <h1>For Shana 💗</h1>
+    <h2>my favourite Chuhiya 🐭</h2>
+    <p class="opening">
+        MOST PRECIOUS PERSON IN MY LIFE GIFTED BY ALLAH ON
+        17 SEPTEMBER 2024 ON 4:30PM APPROX
+    </p>
+</header>
+
+<main>
+    <section class="photo-frame">
+        <div id="welcome" class="welcome">
+            <div class="mouse">🐭</div>
+            <h2>HEY, chuhiya! Suno na i have something for please check it once 💗</h2>
+            <p>I collected a few moments that make me smile.</p>
+            <p>And yes, Chuhiya, this little surprise is all yours!</p>
+            <p>Press <b>Play our memories</b> to begin ✨</p>
+        </div>
+
+        <img id="memory-photo" class="memory-photo hidden"
+             src="" alt="Our beautiful memory">
+        <div id="letter" class="letter hidden"></div>
+    </section>
+
+    <p id="caption" class="caption">
+        The only skill i have through which i can impress you,very special Chuhiya. ♡
+    </p>
+
+    <p id="counter" class="counter">
+        {{ photos|length }} memories waiting for you
+    </p>
+
+    <div class="controls">
+        <button id="previous">← Previous</button>
+        <button id="play">▶ Play our memories</button>
+        <button id="next">Next →</button>
+    </div>
+
+    <div class="bottom-controls">
+        <button id="open-letter">💌 Open my letter</button>
+        <button id="fullscreen">⛶ Full screen</button>
+    </div>
+</main>
+
+<footer>Made with love, from my heart ♡</footer>
+
+<script>
+    const photos = {{ photos | tojson }};
+</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
