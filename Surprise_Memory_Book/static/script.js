@@ -4,14 +4,15 @@ const welcome = document.getElementById("welcome");
 const letter = document.getElementById("letter");
 const caption = document.getElementById("caption");
 const counter = document.getElementById("counter");
+
 const playButton = document.getElementById("play");
 
 let index = -1;
-let slideshow = false;
-let timer = null;
+let slideshowTimer = null;
+let slideshowRunning = false;
 
 const captions = [
-    "SUNO NA! HMARI LADHAI KA EK END HAI LEKIN JO EK DUSRE KE LIYE PYAAR HAI SHAYAD USKA KOI END NHI The moments that we have spend with each other are the best moments. 🐭",
+    "SUNO NA! HMARI LADHAI KA EK END HAI  LEKIN JO EK DUSRE KE LIYE PYAAR HAI SHAYAD USKA KOI END NHI The moments that we have spend with each other are the best moments. 🐭",
     "A little laughter, a lot of love. ♡",
     "Proof that the simplest days become special.",
     "Some memories deserve to be kept forever. ✨",
@@ -32,9 +33,9 @@ Here's to countless more memories together. 🌷
 
 Lots of love, always. ♡`;
 
-function showPhoto() {
+function displayMemory() {
     if (!photos.length) {
-        counter.textContent = "No photographs found.";
+        counter.textContent = "No photos found.";
         return;
     }
 
@@ -44,120 +45,95 @@ function showPhoto() {
     letter.classList.add("hidden");
     image.classList.remove("hidden");
 
-    image.src = "/static/photos/" +
-        encodeURIComponent(photos[index]);
-
-    image.alt = "Memory " + (index + 1);
-
-    caption.textContent = captions[index % captions.length];
-    counter.textContent =
-        `♡ Memory ${index + 1} of ${photos.length} ♡`;
+    image.src = `/static/photos/${encodeURIComponent(photos[index])}`;
+    caption.textContent = captions[index] || "";
+    counter.textContent = `♡ Memory ${index + 1} of ${photos.length} ♡`;
 }
 
-function next() {
+function nextMemory() {
     if (!photos.length) return;
-    index = index < 0 ? 0 : (index + 1) % photos.length;
-    showPhoto();
+
+    index = index < 0 ? 0 : index + 1;
+    displayMemory();
 }
 
-function previous() {
+function previousMemory() {
     if (!photos.length) return;
-    index = index < 0 ? photos.length - 1 :
-        (index - 1 + photos.length) % photos.length;
-    showPhoto();
+
+    index = index < 0 ? photos.length - 1 : index - 1;
+    displayMemory();
 }
 
 function stopSlideshow() {
-    slideshow = false;
-    clearInterval(timer);
-    timer = null;
+    clearInterval(slideshowTimer);
+    slideshowTimer = null;
+    slideshowRunning = false;
     playButton.textContent = "▶ Play our memories";
 }
 
 function toggleSlideshow() {
     if (!photos.length) return;
 
-    if (slideshow) {
+    if (slideshowRunning) {
         stopSlideshow();
         return;
     }
 
-    slideshow = true;
-    playButton.textContent = "Ⅱ Pause memories";
+    slideshowRunning = true;
+    playButton.textContent = "❚❚ Pause memories";
 
     if (index < 0) {
         index = 0;
-        showPhoto();
     }
 
-    timer = setInterval(() => {
-        index = (index + 1) % photos.length;
-        showPhoto();
+    displayMemory();
+
+    slideshowTimer = setInterval(() => {
+        index++;
+        displayMemory();
     }, 4000);
 }
 
-function showLetter() {
+function openLetter() {
     stopSlideshow();
 
-    image.classList.add("hidden");
     welcome.classList.add("hidden");
+    image.classList.add("hidden");
     letter.classList.remove("hidden");
 
-    letter.textContent = "💌\n\n" + finalMessage;
-
-    caption.textContent =
-        "A little letter, from my heart to my Chuhiya. ♡";
-
-    counter.textContent =
-        "THE END? Never. More memories coming soon... ✨";
+    letter.textContent = finalMessage;
+    caption.textContent = "A little message from my heart to you. ♡";
+    counter.textContent = "💌 A special letter for Chuhiya";
 }
 
-document.getElementById("next").addEventListener("click", next);
-document.getElementById("previous").addEventListener("click", previous);
+document.getElementById("play").addEventListener("click", toggleSlideshow);
+document.getElementById("next").addEventListener("click", nextMemory);
+document.getElementById("previous").addEventListener("click", previousMemory);
+document.getElementById("open-letter").addEventListener("click", openLetter);
 
-playButton.addEventListener("click", toggleSlideshow);
-
-document.getElementById("open-letter")
-    .addEventListener("click", showLetter);
-
-document.getElementById("fullscreen")
-    .addEventListener("click", () => {
+document.getElementById("fullscreen").addEventListener("click", async () => {
+    try {
         if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen?.();
+            await document.documentElement.requestFullscreen();
         } else {
-            document.exitFullscreen?.();
+            await document.exitFullscreen();
         }
-    });
-
-document.addEventListener("keydown", event => {
-    if (event.key === "ArrowRight") next();
-    if (event.key === "ArrowLeft") previous();
-
-    if (event.code === "Space") {
-        event.preventDefault();
-        toggleSlideshow();
-    }
-
-    if (event.key === "Escape") {
-        if (document.fullscreenElement) {
-            document.exitFullscreen?.();
-        }
+    } catch (error) {
+        console.error("Fullscreen is not available:", error);
     }
 });
 
-// Gentle floating heart decorations
-setInterval(() => {
-    const sparkle = document.createElement("span");
-    sparkle.className = "sparkle";
-    sparkle.textContent = ["♡", "✨", "💗", "🌷"][
-        Math.floor(Math.random() * 4)
-    ];
+document.addEventListener("keydown", (event) => {
+    if (event.code === "ArrowRight") {
+        nextMemory();
+    } else if (event.code === "ArrowLeft") {
+        previousMemory();
+    } else if (event.code === "Space") {
+        event.preventDefault();
+        toggleSlideshow();
+    }
+});
 
-    sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = (70 + Math.random() * 25) + "vh";
-    sparkle.style.fontSize = (14 + Math.random() * 12) + "px";
-
-    document.getElementById("sparkles").appendChild(sparkle);
-
-    setTimeout(() => sparkle.remove(), 4000);
-}, 900);
+if (!photos.length) {
+    counter.textContent = "No photos found. Please check the photos folder.";
+}

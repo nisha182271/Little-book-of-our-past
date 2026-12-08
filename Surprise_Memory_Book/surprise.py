@@ -38,7 +38,7 @@ PHOTO_FILES = sorted(
 ) if PHOTO_DIR.exists() else []
 
 BG = "#170769"
-PANEL = "#6F55B8"
+PANEL = "#F41313"
 PINK = "#ffb6d5"
 PALE = "#afc832"
 LILAC = "#dc0cca"

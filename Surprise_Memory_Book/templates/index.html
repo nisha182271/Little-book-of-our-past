@@ -9,8 +9,6 @@
 </head>
 <body>
 
-<div class="sparkles" id="sparkles"></div>
-
 <header>
     <div class="eyebrow">♡ A LITTLE BOOK OF MEMORIES ♡</div>
     <h1>For Shana 💗</h1>
@@ -31,8 +29,7 @@
             <p>Press <b>Play our memories</b> to begin ✨</p>
         </div>
 
-        <img id="memory-photo" class="memory-photo hidden"
-             src="" alt="Our beautiful memory">
+        <img id="memory-photo" class="memory-photo hidden" src="" alt="Our memory">
         <div id="letter" class="letter hidden"></div>
     </section>
 
@@ -40,9 +37,7 @@
         The only skill i have through which i can impress you,very special Chuhiya. ♡
     </p>
 
-    <p id="counter" class="counter">
-        {{ photos|length }} memories waiting for you
-    </p>
+    <p id="counter" class="counter">{{ photos|length }} memories waiting for you</p>
 
     <div class="controls">
         <button id="previous">← Previous</button>
@@ -59,9 +54,8 @@
 <footer>Made with love, from my heart ♡</footer>
 
 <script>
-    const photos = {{ photos | tojson }};
+const photos = {{ photos | tojson }};
 </script>
 <script src="{{ url_for('static', filename='script.js') }}"></script>
-
 </body>
 </html>
